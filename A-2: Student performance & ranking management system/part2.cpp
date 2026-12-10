@@ -3,6 +3,7 @@ using namespace std;
 
 int main() {
     int rollNo[5];
+    int searchRoll;
 
     cout << "Enter Roll Numbers of 5 students:\n";
 
@@ -10,10 +11,23 @@ int main() {
         cin >> rollNo[i];
     }
 
-    cout << "\nStudent Roll Numbers:\n";
+    cout << "\nEnter Roll Number to search: ";
+    cin >> searchRoll;
+
+    bool found = false;
 
     for (int i = 0; i < 5; i++) {
-        cout << rollNo[i] << endl;
+        if (rollNo[i] == searchRoll) {
+            found = true;
+            break;
+        }
+    }
+
+    if (found) {
+        cout << "Student Found!";
+    }
+    else {
+        cout << "Student Not Found!";
     }
 
     return 0;
